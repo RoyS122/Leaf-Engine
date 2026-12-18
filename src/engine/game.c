@@ -373,12 +373,12 @@ int GameRender(Game *game, SDL_Renderer *renderer) {
             game->menuOpen = -1;
 
          }else {
-            SDL_SetRenderDrawColor(game->renderer, 0, 0, 0, 255);
-            SDL_RenderClear(game->renderer);
+            SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+            SDL_RenderClear(renderer);
 
-            draw_menu(&game->MenuArray[game->menuOpen], game->renderer);
+            draw_menu(&game->MenuArray[game->menuOpen], renderer);
 
-            SDL_RenderPresent(game->renderer);
+            SDL_RenderPresent(renderer);
             return 0;
          }
 
@@ -390,15 +390,16 @@ int GameRender(Game *game, SDL_Renderer *renderer) {
     SDL_RenderClear(game->renderer);
 
     if (game->currentRoom > - 1) {
-        if(game->RoomArray[game->currentRoom]->draw != NULL) {
-            game->RoomArray[game->currentRoom]->draw(game->RoomArray[game->currentRoom], game->renderer);
+        Room *croom = game->RoomArray[game->currentRoom];
+        if(croom->draw != NULL) {
+           croom->draw(croom, game->renderer);
         }
     }
     for (int i = 0; i < game->GameObjectNBR; i++)
     {
         if (game->GameObjectArray[i]->draw)
         {
-            game->GameObjectArray[i]->draw(game->GameObjectArray[i], game->renderer, game->FrameDelay);
+            game->GameObjectArray[i]->draw(game->GameObjectArray[i], game->renderer, game->FrameDelay, *game->CurrentCamera);
         }
         if(game->DisplayCollideBoxes) {
             SDL_SetRenderDrawColor(game->renderer, 255, 0, 0, 255);
@@ -529,6 +530,7 @@ int gameloop(Game *game) {
                 break;
             }
         }
+
         GameLogic(game);
 		GameRender(game, game->renderer);
 

@@ -43,13 +43,7 @@ int free_gameobject(GameObject *go)
     return 0;
 }
 
-int set_camera(Game *game, Camera *cam) {
-    if (!game || !cam) {
-        return 1;
-    }
 
-    return 0;
-}
 
 /**
  * Check if there is a meet point of 2 game objects (by rectangle sprite shape)
@@ -90,7 +84,7 @@ Vector2D dir_to(const int start_x, const int start_y, const int target_x, const 
     return direction;
 }
 
-int draw_gameobject(GameObject *go, SDL_Renderer *renderer, int frameRate ) {
+int draw_gameobject(GameObject *go, SDL_Renderer *renderer, int frameRate, const Camera *cam) {
    if (go == NULL)
     {
         SDL_Log("Invalid parameters(%p)", go);
@@ -98,8 +92,14 @@ int draw_gameobject(GameObject *go, SDL_Renderer *renderer, int frameRate ) {
     }
     if (go->sprite.texture != NULL)
     {
-        go->sprite.shape.x = go->x;
-        go->sprite.shape.y = go->y;
+        if(cam != NULL) {
+            go->sprite.shape.x = go->x - cam->x;
+            go->sprite.shape.y = go->y - cam->y;
+        }else{
+            go->sprite.shape.x = go->x;
+            go->sprite.shape.y = go->y;
+        }
+
         update_sprite(&go->sprite, frameRate);
         draw_sprite(renderer, &go->sprite);
     }

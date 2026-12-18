@@ -95,7 +95,7 @@ int draw_sprite(SDL_Renderer *renderer, Sprite *sprite)
         SDL_Log("Invalid parameters(renderer: %p sprite: %p)", renderer, sprite);
         return 1;
     }
-    
+
 
     SDL_Rect srcRect;
     srcRect.x = sprite->currentFrame * sprite->width;
@@ -118,7 +118,7 @@ int load_texture(Sprite *sprite, SDL_Renderer *renderer, const char *path) {
         SDL_Log("Invalid parameters(sprite: %p renderer: %p path: %p)", sprite, renderer, path);
         return 1;
     }
-    
+
     SDL_Surface *temp_surface = IMG_Load(path); // load png img
     if (!temp_surface)
     {
@@ -129,7 +129,7 @@ int load_texture(Sprite *sprite, SDL_Renderer *renderer, const char *path) {
     sprite->texture = SDL_CreateTextureFromSurface(renderer, temp_surface);
 
     SDL_FreeSurface(temp_surface);
-    
+
     if (!sprite->texture)
     {
         SDL_Log("Erreur de création de la texture: %s", SDL_GetError());
@@ -137,4 +137,4 @@ int load_texture(Sprite *sprite, SDL_Renderer *renderer, const char *path) {
     }
     SDL_Log("Sprite bien chargé");
     return 0; // ok
-} 
+}
